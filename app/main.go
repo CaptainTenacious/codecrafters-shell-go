@@ -9,6 +9,7 @@ import (
 
 var builtins = map[string]bool{
 	"exit": true,
+	"echo": true,
 }
 
 func main() {
@@ -26,6 +27,7 @@ func main() {
 			continue // empty line: just show the prompt again
 		}
 		command := parts[0]
+		args := parts[1:]
 
 		if !builtins[command] {
 			fmt.Printf("%s: command not found\n", command)
@@ -34,6 +36,8 @@ func main() {
 		switch command {
 		case "exit":
 			os.Exit(0)
+		case "echo":
+			fmt.Println(strings.Join(args, " "))
 		}
 
 		if err := scanner.Err(); err != nil {
