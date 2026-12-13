@@ -19,6 +19,10 @@ func main() {
 
 		command := scanner.Text()
 		fmt.Printf("%s: command not found\n", command)
+
+		if err := scanner.Err(); err != nil {
+			fmt.Println("Error reading input: ", err)
+		}
 	}
 
 }
