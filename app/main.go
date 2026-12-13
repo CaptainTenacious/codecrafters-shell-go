@@ -44,7 +44,7 @@ func main() {
 				if builtins[name] {
 					fmt.Printf("%s is a shell builtin\n", name)
 				} else {
-					fmt.Printf("%s, not found\n", name)
+					fmt.Printf("%s: not found\n", name)
 				}
 			}
 		}
