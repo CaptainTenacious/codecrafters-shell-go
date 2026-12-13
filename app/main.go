@@ -10,6 +10,7 @@ import (
 var builtins = map[string]bool{
 	"exit": true,
 	"echo": true,
+	"type": true,
 }
 
 func main() {
@@ -38,6 +39,14 @@ func main() {
 			os.Exit(0)
 		case "echo":
 			fmt.Println(strings.Join(args, " "))
+		case "type":
+			for _, name := range args {
+				if builtins[name] {
+					fmt.Printf("%s is a shell builtin\n", name)
+				} else {
+					fmt.Printf("%s, not found\n", name)
+				}
+			}
 		}
 
 		if err := scanner.Err(); err != nil {
