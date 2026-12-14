@@ -14,6 +14,7 @@ var builtins = map[string]bool{
 	"echo": true,
 	"type": true,
 	"pwd":  true,
+	"cd":   true,
 }
 
 // findExecutable searches each directory in PATH for an executable file
@@ -86,6 +87,17 @@ func main() {
 				continue
 			}
 			fmt.Println(dir)
+		case "cd":
+			if len(args) == 0 {
+				continue
+			}
+			target := args[0]
+			if target == "~" {
+				target = os.Getenv("HOME")
+			}
+			if err := os.Chdir(target); err != nil {
+				fmt.Printf("cd: %s: No such file or directory\n", target)
+			}
 		default:
 			if path, ok := findExecutable(command); ok {
 				runExternal(path, command, args)
