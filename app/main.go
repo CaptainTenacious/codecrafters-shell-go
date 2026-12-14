@@ -63,10 +63,6 @@ func main() {
 		command := parts[0]
 		args := parts[1:]
 
-		if !builtins[command] {
-			fmt.Printf("%s: command not found\n", command)
-		}
-
 		switch command {
 		case "exit":
 			os.Exit(0)
