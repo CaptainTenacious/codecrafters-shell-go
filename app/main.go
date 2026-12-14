@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"fmt"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 )
@@ -32,6 +33,17 @@ func findExecutable(name string) (string, bool) {
 		// exists but not executable: fall through to next dir
 	}
 	return "", false
+}
+
+func runExternal(path, name string, args []string) {
+	cmd := exec.Command(path, args...)
+	cmd.Args[0] = name // argv[0] = what the user typed, not the full path
+
+	cmd.Stdin = os.Stdin
+	cmd.Stdout = os.Stdout
+	cmd.Stderr = os.Stderr
+
+	cmd.Run() // waits for the program to finish
 }
 
 func main() {
@@ -69,6 +81,12 @@ func main() {
 				} else {
 					fmt.Printf("%s: not found\n", name)
 				}
+			}
+		default:
+			if path, ok := findExecutable(command); ok {
+				runExternal(path, command, args)
+			} else {
+				fmt.Printf("%s: command not found\n", command)
 			}
 		}
 
