@@ -13,6 +13,7 @@ var builtins = map[string]bool{
 	"exit": true,
 	"echo": true,
 	"type": true,
+	"pwd":  true,
 }
 
 // findExecutable searches each directory in PATH for an executable file
@@ -78,6 +79,13 @@ func main() {
 					fmt.Printf("%s: not found\n", name)
 				}
 			}
+		case "pwd":
+			dir, err := os.Getwd()
+			if err != nil {
+				fmt.Fprintln(os.Stderr, "pwd:", err)
+				continue
+			}
+			fmt.Println(dir)
 		default:
 			if path, ok := findExecutable(command); ok {
 				runExternal(path, command, args)
